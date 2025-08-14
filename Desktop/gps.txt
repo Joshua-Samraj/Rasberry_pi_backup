@@ -1,0 +1,10 @@
+import serial
+
+# Open USB Serial Port (Adjust port if needed, use `ls /dev/ttyUSB*` to check)
+ser = serial.Serial('/dev/ttyUSB0', 115200, timeout=1)
+
+while True:
+    if ser.in_waiting > 0:
+        data = ser.readline().decode('utf-8').strip()
+        if "LAT" in data and "LON" in data:
+            print(f"📍 Received GPS Data: {data}")
