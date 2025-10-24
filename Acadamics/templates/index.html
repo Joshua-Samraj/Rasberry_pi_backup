@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Raspberry Pi LED Control</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: black;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+        }
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        .led-card {
+            margin: 20px auto;
+            padding: 20px;
+            width: 250px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+        }
+        button {
+            padding: 12px 20px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 120px;
+        }
+        .on {
+            background-color: #4CAF50;
+            color: white;
+            box-shadow: 0px 0px 15px #4CAF50;
+        }
+        .off {
+            background-color: #f44336;
+            color: white;
+            box-shadow: 0px 0px 15px #f44336;
+        }
+        @media (max-width: 600px) {
+            h1 { font-size: 1.5rem; }
+            button { width: 100%; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <h1>Raspberry Pi LED Toggle Control</h1>
+
+    {% for led, state in states.items() %}
+    <div class="led-card">
+        <h2>{{ led|capitalize }}</h2>
+        <a href="/toggle/{{ led }}">
+            <button class="{{ 'on' if state else 'off' }}">
+                {{ 'ON' if state else 'OFF' }}
+            </button>
+        </a>
+    </div>
+    {% endfor %}
+</body>
+</html>
